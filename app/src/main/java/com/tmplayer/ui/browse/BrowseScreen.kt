@@ -2690,7 +2690,7 @@ internal fun ChatSection(
                 contentPadding = PaddingValues(clearance),
                 horizontalArrangement = Arrangement.spacedBy(16.dp),
             ) {
-                items(recent, key = { "r-${it.id}" }) { chat ->
+                items(recent, key = { "r-${it.id}" }, contentType = { "chat" }) { chat ->
                     ChatTile(
                         chat = chat,
                         favorite = chat.id in favorites,
@@ -2775,7 +2775,7 @@ internal fun ChatSection(
                     item(key = "recent-strip") { strip() }
                 }
 
-                items(chats, key = { it.id }) { chat ->
+                items(chats, key = { it.id }, contentType = { "chat" }) { chat ->
                     ChatRow(
                         chat = chat,
                         favorite = chat.id in favorites,

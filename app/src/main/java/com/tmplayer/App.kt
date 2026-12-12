@@ -75,7 +75,6 @@ class App : Application() {
         // Why this device got the TV or the phone layout, for a generic box's report (HX78).
         Logger.i("tm-form", com.tmplayer.data.FormFactor.describe(this))
         // The Continue watching widget's receiver is off on a television, on elsewhere (one cheap read, no write when it is right).
-        if (!safe) backgroundScope.launch { com.tmplayer.widget.WidgetAvailability.sync(this@App) }
         // A background job or a view model's job that throws is logged and reported (with the
         // switch on), never the end of the process (HX10).
         com.tmplayer.platform.JobFailures.report = CrashReports::handled
@@ -92,12 +91,10 @@ class App : Application() {
         // The one-time Supporter thank-you (T10b): Google Play Billing in the Play build, nothing
         // in any other (NoStoreBilling). It unlocks nothing; the cached state shows at once and
         // Play is asked in the background.
-        com.tmplayer.data.Store.billing = com.tmplayer.data.createStoreBilling(this)
-        com.tmplayer.data.Store.billing.start()
         // The sponsor flow's three gates (S1): every build may ask (Play through its own billing);
         // only the GitHub and F-Droid builds link out (UPI, Buy Me a Coffee) or post the reminder
         // notification, whose Play policy is not verified.
-        SupportReminder.asking = true
+        SupportReminder.asking = false // TGPlex: no supporter flow
         SupportReminder.links = BuildConfig.SUPPORT_LINKS
         SupportReminder.notify = BuildConfig.SUPPORT_LINKS
         // The UI language: the Settings choice, else the system's list, else English. Before the
@@ -227,7 +224,7 @@ class App : Application() {
         // "Wrong title?" (N1): the one sender a process has, none without an inbox address in the
         // build. The pairs that waited for a connection are tried once, a minute after a normal start.
         com.tmplayer.data.TitleReports.install(SettingsStore(this).titleLedger, BuildConfig.LOG_UPLOAD_URL)
-        if (!safe) com.tmplayer.data.TitleReports.flushSoon()
+        if (!safe && BuildConfig.LOG_UPLOAD_URL.isNotBlank()) com.tmplayer.data.TitleReports.flushSoon()
         // "Report a problem" and "Request a feature" written in the app (HX64), to the same inbox,
         // with the scrubbed log bundle when the viewer ticks it. A report that waited is tried once.
         // Screenshots on it (T3) are kept in a private folder beside the draft until they are sent; a TV
@@ -238,7 +235,7 @@ class App : Application() {
             buildLogs = { com.tmplayer.ui.settings.logBundle(this).text },
             shotStore = com.tmplayer.data.FileFeedbackShots(java.io.File(filesDir, "feedback-shots")),
         )
-        if (!safe) com.tmplayer.data.FeedbackReports.flushSoon()
+        if (!safe && BuildConfig.LOG_UPLOAD_URL.isNotBlank()) com.tmplayer.data.FeedbackReports.flushSoon()
         // "Ask when the app opens": the app is opened again once its last activity has left the
         // screen. Counted across activities, so the player starting in front of the browse screen
         // (and the browse screen stopping behind it) does not count as leaving.
@@ -254,7 +251,7 @@ class App : Application() {
             appVersion = BuildConfig.VERSION_NAME,
             // The picks are small and kept under files, not cache: the system may clear a cache (HX25).
             picks = com.tmplayer.online.SubtitlePicks(java.io.File(filesDir, "online/picks.json")),
-        ).also { online -> backgroundScope.launch { val _ = runCatching { online.cache.prune() } } }
+        ).also { online -> if (BuildConfig.OPENSUBTITLES_API_KEY.isNotBlank()) backgroundScope.launch { val _ = runCatching { online.cache.prune() } } }
         // Sized against this device's heap before anything is cached. A stick and a phone are an
         // order of magnitude apart, and one fixed figure is wrong for both.
         val memory = (getSystemService(ACTIVITY_SERVICE) as android.app.ActivityManager).memoryClass
@@ -308,7 +305,7 @@ class App : Application() {
             cache = MetadataCache(java.io.File(cacheDir, "online-metadata")),
             appVersion = BuildConfig.VERSION_NAME,
             omdbKey = BuildConfig.OMDB_API_KEY,
-        ).also { metadata -> if (!safe) backgroundScope.launch { val _ = runCatching { metadata.warmUp() }; val _ = runCatching { metadata.cache.prune() } } }
+        ).also { metadata -> if (!safe && BuildConfig.TMDB_API_KEY.isNotBlank()) backgroundScope.launch { val _ = runCatching { metadata.warmUp() }; val _ = runCatching { metadata.cache.prune() } } }
         // The intros the viewer marked in the player, kept here and sent nowhere.
         com.tmplayer.online.UserSkipMarks.open(com.tmplayer.online.FileSkipMarks(java.io.File(filesDir, "online/skip-marks.json")))
         Thumbnails.connectivity = NetworkMonitor
@@ -368,10 +365,9 @@ class App : Application() {
         if (!safe && !com.tmplayer.data.FormFactor.isTv(this)) { val _ = runCatching { com.tmplayer.ui.browse.KeepNextDownloads.start(this) } }
         // The checks a phone makes while the app is closed (new videos in starred chats, the
         // sponsor reminder), scheduled or cancelled to match the settings.
-        if (!safe) backgroundScope.launch { val _ = runCatching { com.tmplayer.data.BackgroundChecks.schedule(this@App) } }
+        if (!safe) backgroundScope.launch { delay(30_000); val _ = runCatching { com.tmplayer.data.BackgroundChecks.schedule(this@App) } }
         // The Continue watching home screen widget (phone only), kept current while the app runs and
         // a widget is placed: at most one redraw a minute, nothing read with none placed.
-        if (!safe) com.tmplayer.widget.ContinueWidgetFollower.start(this, backgroundScope)
         // Kept off the launch path: the storage ceiling is about tomorrow's disk, not this frame,
         // and TDLib has a database to open first. Waits for an authorized session, so on a device
         // nobody has signed into yet it never runs.

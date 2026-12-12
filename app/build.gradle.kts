@@ -538,7 +538,6 @@ dependencies {
 
     // Crash reporting, off unless the viewer turns it on in Settings. Nothing here runs at
     // startup: auto-init is switched off in the manifest and CrashReports does the rest.
-    implementation(libs.sentry.android.core)
 
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)
@@ -548,7 +547,6 @@ dependencies {
     testImplementation(platform(libs.androidx.compose.bom))
     testImplementation(libs.androidx.compose.ui.test.junit4)
     // Declares the empty ComponentActivity the compose rule starts; debug only, so no release APK has it.
-    debugImplementation(libs.androidx.compose.ui.test.manifest)
     // The unit tests run against android.jar stubs, whose org.json returns nothing, and the UI
     // text catalog is parsed with org.json. The real library goes first on the test classpath.
     testImplementation(libs.json)
