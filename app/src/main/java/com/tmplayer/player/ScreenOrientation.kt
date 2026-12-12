@@ -1,0 +1,69 @@
+package com.tmplayer.player
+
+import android.content.pm.ActivityInfo
+import com.tmplayer.i18n.L
+
+/**
+ * Which way up the picture is held, and the order the button steps through.
+ *
+ * Three states, the same three VLC offers: leave it to the phone, hold it sideways, hold it
+ * upright. The locks let a viewer override the system's auto rotate setting for the length of one
+ * video, which is the whole reason the button is worth having.
+ *
+ * [Follow] is the system's own setting rather than the raw sensor, so a phone with auto rotate off
+ * is respected. The two locks are the sensor kind on purpose, so a phone turned end for end keeps
+ * the picture the right way up instead of upside down.
+ *
+ * Meaningless on a television, which reports one orientation and ignores every request made of it,
+ * so nothing here is ever reached there.
+ */
+enum class ScreenOrientation(val requested: Int) {
+    /** Whatever the phone's own rotation setting says. */
+    Follow(ActivityInfo.SCREEN_ORIENTATION_FULL_USER),
+
+    /** Sideways, either way round. What the player opens in, because almost every video is wide. */
+    Landscape(ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE),
+
+    /** Upright, either way up. */
+    Portrait(ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT),
+    ;
+
+    /** What the button says it does now. */
+    val label: String get() = when (this) {
+        Follow -> L.playerRotationFollow
+        Landscape -> L.playerRotationLandscape
+        Portrait -> L.playerRotationPortrait
+    }
+
+    fun next(): ScreenOrientation = entries[(ordinal + 1) % entries.size]
+
+    companion object {
+        /**
+         * What a player opens in.
+         *
+         * Landscape rather than [Follow], so the window is already the right way round before the
+         * decoder reports a picture and playback does not begin by throwing the screen around.
+         * Always sideways (user, 2026-12-07): a tall clip no longer turns the window by itself,
+         * the rotate button does that, and the loader turns with the player from its first frame.
+         */
+        val DEFAULT = Landscape
+
+        /**
+         * Whether Android does what an app asks for here (WP-37). Not on a television; not in a
+         * window shared with another app (that covers Android 12L, which ignores the request there
+         * on a large screen); not on a large screen (smallest width 600 dp and up, a tablet or an
+         * unfolded foldable) from Android 16 ([ANDROID_16_SDK]) for an app that targets it, which
+         * this one does. On Android 13 to 15 a tablet in a full window honours it, so the button
+         * stays. Where it is not honoured the rotate button is hidden and the player follows the
+         * device ([Follow]).
+         */
+        fun honoured(tv: Boolean, smallestWidthDp: Int, multiWindow: Boolean, sdk: Int): Boolean =
+            !tv && !multiWindow && !(smallestWidthDp >= LARGE_SCREEN_DP && sdk >= ANDROID_16_SDK)
+
+        /** Smallest width from which Android treats a screen as a large one. */
+        const val LARGE_SCREEN_DP = 600
+
+        /** Android 16 (API 36), the first release that ignores an app's orientation request on a large screen. */
+        const val ANDROID_16_SDK = 36
+    }
+}
