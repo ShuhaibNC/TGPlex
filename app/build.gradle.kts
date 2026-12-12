@@ -155,7 +155,7 @@ android {
         // upgrade of the wrong one; nothing here goes to a store. For sideloading, equal codes are
         // what lets somebody who took the universal file swap to the arm64 one without Android
         // refusing it as a downgrade, which an offset scheme would cause in one direction.
-        val tmVersionName = (findProperty("tmVersionName") as String?) ?: "1.0.1"
+        val tmVersionName = (findProperty("tmVersionName") as String?) ?: "1.0.2"
         versionCode = (findProperty("tmVersionCode") as String?)?.toInt() ?: releaseVersionCode(tmVersionName)
         versionName = tmVersionName
 
@@ -269,6 +269,15 @@ android {
     }
 
     signingConfigs {
+        // Fixed public debug keystore committed in the repo: CI runners otherwise mint a
+        // fresh Android Debug certificate per run, and Android then rejects every update
+        // install as a signature mismatch. Debug signing only; release uses its own key.
+        getByName("debug") {
+            storeFile = file("debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
         if (!keystoreProps.isEmpty) {
             create("release") {
                 storeFile = rootProject.file(keystoreProps.getProperty("storeFile"))

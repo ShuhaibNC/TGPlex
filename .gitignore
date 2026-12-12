@@ -9,6 +9,10 @@ local.properties
 # Signing
 *.keystore
 *.jks
+# Exception: the fixed public DEBUG keystore, so every CI debug build shares one
+# certificate and updates install over previous versions. Debug signing only;
+# never use it for a release build.
+!app/debug.keystore
 keystore.properties
 # Release files built and signed here (scripts/release-local.sh)
 /dist/local-release/

@@ -52,7 +52,10 @@ workflow writes them into `local.properties` without echoing them.
 ./gradlew :app:assembleDebug
 ```
 
-The debug APK lands in `app/build/outputs/apk/debug/`.
+The debug APK lands in `app/build/outputs/apk/debug/`. Debug builds are signed
+with the fixed public debug keystore at `app/debug.keystore`, so every CI build
+shares one certificate and updates install over previous versions. It is a
+debug key only — a release build must use a separate private key.
 
 ## Legal
 
