@@ -67,7 +67,7 @@ enum class WidthClass {
  * width class on a touch screen and the desktop, and the overscan safe area on a television.
  */
 object Gutter {
-    val Compact = 16.dp
+    val Compact = 12.dp
     val Medium = 24.dp
     val Expanded = 32.dp
 
@@ -128,14 +128,14 @@ object IconSize {
  */
 object CardSize {
     /** A film's or a show's 2:3 poster: 126 x 189 dp on both, which shows about 2.8 across a phone held upright. */
-    val Poster = 126.dp
+    val Poster = 112.dp
 
     /** Any other video's 16:9 card. */
-    val WideTouch = 200.dp
+    val WideTouch = 176.dp
     val WideTv = 176.dp
 
     /** A Continue watching card, a little wider, as it carries its name on the art. */
-    val ContinueTouch = 247.dp
+    val ContinueTouch = 216.dp
     val ContinueTv = 208.dp
 
     /** The gap between the art and the caption under it. */

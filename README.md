@@ -19,7 +19,8 @@ your Telegram chats on an Android phone.
 - Player controls: seek, double-tap skip, playback speed, audio and subtitle
   track switching, next/previous episode, picture-in-picture
 - Downloads with pause and cancel, plus a self-clearing one-video cache
-- One simple theme: AMOLED black, always dark, Material You accent on
+- One minimalist theme: pure AMOLED black, flat surfaces, small corners,
+  short motion, Material You accent on
   Android 12 and later
 
 ## What was dropped

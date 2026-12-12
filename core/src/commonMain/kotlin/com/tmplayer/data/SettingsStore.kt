@@ -1901,7 +1901,7 @@ class SettingsStore(private val prefs: DataStore<Preferences>) : AllowedChatsSou
      * The large picture turning over at the top of Home (user, 2026-10-23: an option to turn it
      * off). Off, Home opens on its rows; Recently added stays a row either way.
      */
-    val homeCarousel: Flow<Boolean> = read { it[HOME_CAROUSEL] ?: true }
+    val homeCarousel: Flow<Boolean> = read { it[HOME_CAROUSEL] ?: false }
 
     suspend fun setHomeCarousel(value: Boolean) {
         prefs.edit { it[HOME_CAROUSEL] = value }

@@ -463,7 +463,7 @@ object Thumbnails {
     private fun soften(source: ImageBitmap): ImageBitmap = grow(shrink(source, BACKDROP_WIDTH), BACKDROP_DRAW_WIDTH)
 
     /** Card art is never larger than ~400 px wide; decoding full size would waste heap. */
-    private const val MAX_THUMBNAIL_WIDTH = 400
+    private const val MAX_THUMBNAIL_WIDTH = 320
 
     /** The narrowest a picture is decoded at under [light]. */
     private const val LIGHT_MIN_WIDTH = 160

@@ -7,7 +7,7 @@
       phone watched a black rectangle for the length of the launch animation, every launch. The
       television has no light mode and never sees the light value: Android TV runs in night mode.
     -->
-    <color name="window_background">#F6FAFD</color>
+    <color name="window_background">#000000</color>
     <color name="accent">#2AABEE</color>
     <color name="text_primary">#EDEDF2</color>
 

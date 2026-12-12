@@ -149,7 +149,9 @@ fun rememberShimmer(raised: Boolean = false): Shimmer {
     // device), and always on a television: the placeholders stand still, drawn once. A sweep on a
     // TV stick repainted every placeholder on screen every frame while a screen was loading, the
     // time the stick has least to spare.
-    if (!com.tmplayer.ui.theme.rememberMotionAllowed() || com.tmplayer.ui.theme.Motion.television) {
+    // TGPlex minimalist: placeholders are always still. No infinite sweep
+    // repainting every placeholder each frame while a screen loads.
+    if (true) {
         return remember(base) { Shimmer(null, listOf(base, base, base)) }
     }
     val transition = rememberInfiniteTransition(label = "shimmer")

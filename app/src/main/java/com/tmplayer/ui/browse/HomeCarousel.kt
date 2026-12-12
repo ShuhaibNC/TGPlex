@@ -153,7 +153,7 @@ internal fun FeaturedCarousel(
 
         val still = rememberReducedMotion() || Motion.reduced
         val talkBack = rememberTouchExploration()
-        val auto = count > 1 && !still && !talkBack
+        val auto = false // TGPlex minimalist: manual swipe only, no autoplay
         var held by remember { mutableStateOf(false) }
         val dragged by pager.interactionSource.collectIsDraggedAsState()
         val paused = held || dragged || !active

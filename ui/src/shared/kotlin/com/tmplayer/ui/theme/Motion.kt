@@ -35,13 +35,13 @@ import androidx.compose.runtime.setValue
 object Motion {
 
     /** A focus or a press settling: quick enough that a D-pad sweep never waits on it. */
-    const val Fast = 100
+    const val Fast = 50
 
     /** A picture arriving, a panel opening, a rail widening, an item entering. */
-    const val Normal = 200
+    const val Normal = 100
 
     /** Something large changing place: a hero's backdrop, a page. The longest motion there is. */
-    const val Slow = 300
+    const val Slow = 150
 
     /** The ceiling on every tween ([standard] holds to it): the user's "no motion over 300 ms". */
     const val MaxMs = Slow
@@ -64,10 +64,10 @@ object Motion {
     const val FocusScale = 1.05f
 
     /** How far a tile sinks under a finger. */
-    const val PressScale = 0.97f
+    const val PressScale = 1f
 
     /** The step between two items of a staggered entrance. */
-    const val StaggerStepMs = 25
+    const val StaggerStepMs = 0
 
     /**
      * Only the first this many items of a list stagger; the rest arrive with the last of them. Four

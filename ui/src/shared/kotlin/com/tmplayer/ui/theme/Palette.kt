@@ -68,10 +68,10 @@ object Tv {
  */
 object Avatar {
     /** A row in a list of chats. */
-    val List = 56.dp
+    val List = 48.dp
 
     /** Beside a name in an app bar, a rail or a footer, where the picture is a label. */
-    val Compact = 40.dp
+    val Compact = 36.dp
 
     /** The television's chat card, where the picture is the card. */
     val Card = 64.dp
@@ -88,19 +88,19 @@ object Avatar {
  */
 object Corner {
     /** Badges and small markers drawn over art. */
-    val ExtraSmall = 4.dp
+    val ExtraSmall = 2.dp
 
     /** Thumbnails and inline artwork. */
-    val Small = 8.dp
+    val Small = 4.dp
 
     /** Text fields, list rows and tiles. */
-    val Medium = 12.dp
+    val Medium = 6.dp
 
     /** Cards and the panels inside a screen. */
-    val Large = 16.dp
+    val Large = 8.dp
 
     /** Dialogs and sheets, which sit above everything else and are shaped to say so. */
-    val ExtraLarge = 28.dp
+    val ExtraLarge = 12.dp
 }
 
 /**
@@ -136,33 +136,33 @@ object TmSchemes {
         primaryContainer = Color(0xFF004D64),
         onPrimaryContainer = Color(0xFFBEE9FF),
         inversePrimary = Color(0xFF00677F),
-        secondary = Color(0xFFB4CAD6),
-        onSecondary = Color(0xFF1F333C),
-        secondaryContainer = Color(0xFF354A53),
-        onSecondaryContainer = Color(0xFFD0E6F2),
-        tertiary = Color(0xFFC6C2EA),
-        onTertiary = Color(0xFF2F2D4D),
-        tertiaryContainer = Color(0xFF464364),
-        onTertiaryContainer = Color(0xFFE3DFFF),
+        secondary = Color(0xFFBDBDBD),
+        onSecondary = Color(0xFF1A1A1A),
+        secondaryContainer = Color(0xFF262626),
+        onSecondaryContainer = Color(0xFFE5E5E5),
+        tertiary = Color(0xFF9E9E9E),
+        onTertiary = Color(0xFF1A1A1A),
+        tertiaryContainer = Color(0xFF1F1F1F),
+        onTertiaryContainer = Color(0xFFE5E5E5),
         error = Color(0xFFFFB4AB),
         onError = Color(0xFF690005),
         errorContainer = Color(0xFF93000A),
         onErrorContainer = Color(0xFFFFDAD6),
-        background = Color(0xFF0C0E10),
-        onBackground = Color(0xFFF2F4F5),
-        surface = Color(0xFF0C0E10),
-        onSurface = Color(0xFFF2F4F5),
-        surfaceVariant = Color(0xFF40484C),
-        onSurfaceVariant = Color(0xFFAEB5BB),
-        surfaceContainerLowest = Color(0xFF08090A),
-        surfaceContainerLow = Color(0xFF15181B),
-        surfaceContainer = Color(0xFF1A1D20),
-        surfaceContainerHigh = Color(0xFF23272A),
-        surfaceContainerHighest = Color(0xFF2D3134),
-        surfaceBright = Color(0xFF33373A),
-        surfaceDim = Color(0xFF0C0E10),
-        outline = Color(0xFF8A9297),
-        outlineVariant = Color(0xFF2E3337),
+        background = Color(0xFF000000),
+        onBackground = Color(0xFFF5F5F5),
+        surface = Color(0xFF000000),
+        onSurface = Color(0xFFF5F5F5),
+        surfaceVariant = Color(0xFF1A1A1A),
+        onSurfaceVariant = Color(0xFFA3A3A3),
+        surfaceContainerLowest = Color(0xFF000000),
+        surfaceContainerLow = Color(0xFF050505),
+        surfaceContainer = Color(0xFF0A0A0A),
+        surfaceContainerHigh = Color(0xFF121212),
+        surfaceContainerHighest = Color(0xFF1A1A1A),
+        surfaceBright = Color(0xFF1F1F1F),
+        surfaceDim = Color(0xFF000000),
+        outline = Color(0xFF525252),
+        outlineVariant = Color(0xFF1F1F1F),
         inverseSurface = Color(0xFFDEE3E7),
         inverseOnSurface = Color(0xFF2B3134),
         scrim = Color(0xFF000000),
@@ -423,12 +423,13 @@ fun ColorScheme.pureBlack(): ColorScheme = copy(
     surface = Color.Black,
     surfaceDim = Color.Black,
     surfaceContainerLowest = Color.Black,
-    surfaceContainerLow = Color(0xFF0B0C0D),
-    surfaceContainer = Color(0xFF111315),
-    surfaceContainerHigh = Color(0xFF1A1D1F),
-    surfaceContainerHighest = Color(0xFF23272A),
-    surfaceBright = Color(0xFF2B2F32),
-    outlineVariant = Color(0xFF26292C),
+    surfaceContainerLow = Color(0xFF050505),
+    surfaceContainer = Color(0xFF0A0A0A),
+    surfaceContainerHigh = Color(0xFF121212),
+    surfaceContainerHighest = Color(0xFF1A1A1A),
+    surfaceBright = Color(0xFF1F1F1F),
+    surfaceVariant = Color(0xFF1A1A1A),
+    outlineVariant = Color(0xFF1F1F1F),
 )
 
 /** Material's own shape scale, wired to [Corner] so a stock component and a hand-drawn one agree. */
