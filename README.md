@@ -57,6 +57,11 @@ with the fixed public debug keystore at `app/debug.keystore`, so every CI build
 shares one certificate and updates install over previous versions. It is a
 debug key only — a release build must use a separate private key.
 
+The CI debug variant is R8-minified, resource-shrunk and non-debuggable (same
+ProGuard files as release), so the test build ships release-style shrinking
+while keeping the fixed debug certificate. A private release keystore remains
+the route for any public release.
+
 ## Legal
 
 Unofficial client. Not affiliated with, endorsed by, or connected to

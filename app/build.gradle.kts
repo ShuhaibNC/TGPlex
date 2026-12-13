@@ -155,7 +155,7 @@ android {
         // upgrade of the wrong one; nothing here goes to a store. For sideloading, equal codes are
         // what lets somebody who took the universal file swap to the arm64 one without Android
         // refusing it as a downgrade, which an offset scheme would cause in one direction.
-        val tmVersionName = (findProperty("tmVersionName") as String?) ?: "1.0.2"
+        val tmVersionName = (findProperty("tmVersionName") as String?) ?: "1.1.0"
         versionCode = (findProperty("tmVersionCode") as String?)?.toInt() ?: releaseVersionCode(tmVersionName)
         versionName = tmVersionName
 
@@ -312,6 +312,19 @@ android {
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             signingConfig = signingConfigs.findByName("release")
+        }
+        debug {
+            // TGPlex: the CI workflow builds assembleDebug, and release signing only exists
+            // when keystore.properties is present, so switching CI to assembleRelease would
+            // produce an unsigned APK. Instead the debug variant itself is R8-minified and
+            // non-debuggable, signed with the fixed public debug keystore above, so the
+            // shipped test build gets release-style shrinking while updates still install
+            // over previous versions. Debug source sets stay compiled in, as before.
+            isMinifyEnabled = true
+            isShrinkResources = true
+            isDebuggable = false
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            signingConfig = signingConfigs.getByName("debug")
         }
     }
 
